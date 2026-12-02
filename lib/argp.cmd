@@ -1,5 +1,6 @@
 @rem argp(file, args...): N in env:ERRORLEVEL
 @rem   explainArgumentParse(batchFile, arguments)
+@rem exit hook: .argp.onexit, a command run before a parse error ends the program
 @rem public: .argp.begin .argp.cap.pre .argp.cap.post .argp.step .argp.pop .argp.look .argp.need.err .argp.fail.out .argp.clean .argp.tmp.new
 @rem local: .argp.parse .argp.next .argp.stop .argp.take .argp.peek .argp.need .argp.fail .std.err.out
 @for %%L in (:.argp.begin :.argp.cap.pre :.argp.cap.post :.argp.step :.argp.pop :.argp.look :.argp.need.err :.argp.fail.out :.argp.clean :.argp.tmp.new) do @if "%~1" == "%%L" (@shift /1&@goto %%L)
@@ -130,6 +131,7 @@
 @rem argp.failOut(): void in env:ERRORLEVEL
 @rem   printErrorAndFreezeExitCode(errorIn.argp.err)
 :.argp.fail.out
+  @if defined .argp.onexit (@%.argp.onexit% >NUL 2>NUL)
   @if defined .argp.win (@goto .argp.wfail)
 @for /f "delims=" %%E in ("%.argp.err%") do @echo(%.argp.name%: %%E>&2
 @echo(Try '%.argp.name% --help' for more information.>&2
