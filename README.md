@@ -5,7 +5,7 @@ Argument parser for banix commands: GNU and Windows option styles, raw argument 
 | field | value |
 |---|---|
 | kind | lib |
-| version | 0.1.0 |
+| version | 0.1.1 |
 | category | lib |
 | lib | `argp` |
 | license | MIT |
